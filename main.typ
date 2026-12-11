@@ -1,5 +1,6 @@
 #import "resume.typ": resume, gaps, entry-inset, tex-pt
 #import "@preview/fontawesome:0.6.2": fa-icon
+#set page(margin: (top: 24pt, bottom: 32pt, left: 36pt, right: 36pt))
 #show: resume
 
 #align(center)[
@@ -8,9 +9,9 @@
 
   #fa-icon("phone", solid: true, size: 0.8em) #link("tel:+85284030974")[+852 8403 0974] | #fa-icon("envelope", solid: true, size: 0.8em) #link("mailto:yhliaf@connect.ust.hk")[yhliaf\@connect.ust.hk] | #fa-icon("github", size: 0.8em) #link("https://github.com/flandia")[github.com/flandia] | #fa-icon("globe", solid: true, size: 0.8em) #link("https://flandia.dev")[flandia.dev]
 ]
-// Fill spare page height while keeping the 8pt minimum.
+// Fill spare page height while keeping a 4pt minimum.
 #v(1fr)
-#v(gaps.section)
+#v(4pt)
 
 = Education
 
@@ -18,7 +19,7 @@
   == Hong Kong University of Science and Technology #h(1fr) #text(weight: "regular")[Hong Kong SAR]
   _Bachelor of Engineering in Computer Science #h(1fr) Sep. 2023 – May 2027 (expected completion)_
 
-  - GPA: *4.215/4.300*. Class Rank: *1/170*. *A+* in all Computer Science courses
+  - GPA: *4.218/4.300*. Class Rank: *1/170*. *A+* in all Computer Science courses
   - Thesis: Flow-Based Program Optimization. Advisor: #link("https://cse.hkust.edu.hk/~parreaux/author/lionel-parreaux/")[Prof. Lionel Parreaux]
   - Coursework: Linear & Abstract Algebra, Applied Statistics, Discrete Mathematics, Algorithms, Principles of Programming Languages, Theory of Computation, Compiler Construction, Operating Systems
 ]
@@ -38,8 +39,8 @@
 
   Advisors: #link("https://obastani.github.io/")[Prof. Osbert Bastani] and #link("https://mell.ac/")[Dr. Stephen Mell]
 
-  - Extended PopPy, a compiler for parallelizing Python agentic programs, with *control transfer statements* and a general loop construct supporting _for_ and _while_ statements; formalized the extension’s syntax and semantics.
-  - Designing a *unified effect system* to broaden PopPy’s support for effects such as object mutation and I/O. 
+  - Extended PopPy, a compiler for parallelizing Python agentic programs, with *control transfer statements* and a general _for/while_ loop construct; formalized the extension’s syntax, semantics, and lowering to the core language.
+  - Designing a *unified effect system* to broaden PopPy’s support for effects such as object mutation and I/O.
 
   #block(above: gaps.manuscript)[
     #set par(spacing: gaps.row)
@@ -47,30 +48,42 @@
 
     Stephen Mell, David Mell, *Harry Y. H. Li*, Zhihao Jia, Konstantinos Kallas, Steve Zdancewic, and Osbert Bastani
 
-    _Submitted to ASPLOS 2027 (under review); PopPy is named Ocelot in the manuscript_
+    _Submitted to OSDI 2027 (under review); PopPy is named Ocelot in the manuscript_
   ]
 ]
 #v(gaps.entry)
 #block(breakable: false, inset: entry-inset)[
   == Hong Kong University of Science and Technology #h(1fr) #text(weight: "regular")[Hong Kong SAR]
-  _Undergraduate Researcher, Programming Language Design and Implementation #h(1fr) Sep. 2024 – Dec. 2025_
+  _Undergraduate Researcher, Programming Language Design and Implementation #h(1fr) Sep. 2024 – Present_
 
   Advisor: #link("https://cse.hkust.edu.hk/~parreaux/author/lionel-parreaux/")[Prof. Lionel Parreaux]
 
-  - Developed a *program analysis* pass for MLscript, our lab’s experimental programming language, to resolve references, selections, and applications without type checking.
-  - Developed a *module-system*-based approach to support ad hoc polymorphism, such as operator overloading and type classes; investigated a type-theoretic formalization of the module system.
-  - Explored control-flow analysis to replace the module-based approach; found simple *0-CFA* sufficient for the intended ad hoc-polymorphism use cases in MLscript, leading to my undergraduate thesis.
+  - Built a *program analysis* pass for MLscript to resolve symbols, members, and calls without type checking.
+  - Built *module-based* ad hoc polymorphism, then replaced it with lightweight *0-CFA* (basis of my thesis).
+
+  #block(above: gaps.manuscript)[
+    #set par(spacing: gaps.row)
+    *When Everything Flows Together: A Unified Polyvariant Analysis Framework for Optimizing Impure Higher-Order Programs*
+
+    Yijia Chen, *Harry Y. H. Li*, and Lionel Parreaux
+
+    _Submitted to ECOOP 2027 (under review)_
+  ]
 ]
 
 = Technical Experience
 
 #block(breakable: false, inset: entry-inset)[
-  == UST Rankings
+  == Jane Street #h(1fr) #text(weight: "regular")[Hong Kong SAR]
+  _Incoming Software Engineering Intern #h(1fr) Summer 2027_
+]
+#v(gaps.entry)
+#block(breakable: false, inset: entry-inset)[
+  == UST Rankings #h(1fr) #text(weight: "regular")[Hong Kong SAR]
   _Webmaster · Full-Stack and Data Engineering · #link("https://ust-rankings.com")[ust-rankings.com] #h(1fr) Jan. 2024 – Present_
 
-  - Built an instructor and course analytics platform to inform academic planning, integrating community reviews and official Student Feedback Questionnaire results with *in-browser SQL queries using DuckDB-Wasm*.
-  - Developed a continuous data collection, cleaning, and analysis pipeline; used course context, per-criterion standardization, confidence weighting, time decay, and empirical-Bayes adjustment to handle uneven feedback.
-  - The platform recorded about *20,000 active users* during a four-week course selection period.
+  - Built a course analytics platform (*20,000+ active users* in 4 weeks) combining community reviews and official Student Feedback Questionnaire results with *in-browser SQL queries using DuckDB-Wasm*.
+  - Built an automated ingestion and ranking pipeline using course context, per-criterion standardization, confidence weighting, time decay, and empirical-Bayes adjustment to handle uneven feedback.
 ]
 #v(gaps.entry)
 #block(breakable: false, inset: entry-inset)[
@@ -93,11 +106,5 @@
 = Honors & Awards
 
 #block(breakable: false, inset: entry-inset)[
-  *IET Prize* (1 recipient per department), IET Hong Kong #h(1fr) _2025_
-
-  *Fung Scholarships*, Victor and William Fung Foundation #h(1fr) _Spring 2026_
-
-  *Best Undergraduate Teaching Assistant Award*, HKUST CSE #h(1fr) _2024–25_
-
-  *Mr & Mrs Poon Kuen Seng Memorial Scholarships* (2 recipients per cohort), HKUST #h(1fr) _2024–25, 2025–26, 2026–27_
+  *IET Prize* (2025; sole HKUST recipient); *Fung Scholarships* (Spring 2026); *Best Undergraduate Teaching Assistant Award* (2024–25); *Mr & Mrs Poon Kuen Seng Memorial Scholarships* (2024–25, 2025–26, 2026–27; 2 recipients per cohort); *HKUST Alumni Endowment Fund High Flyers Program Scholarship* (2023–24).
 ]
