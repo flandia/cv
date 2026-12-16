@@ -1,10 +1,15 @@
 #import "resume.typ": body, contact, dt, gaps, header, loc, manuscript, resume, role
 
-#let LP = link("https://cse.hkust.edu.hk/~parreaux/author/lionel-parreaux/")[Prof. Lionel Parreaux]
-#let OB = link("https://obastani.github.io/")[Prof. Osbert Bastani]
-#let SM = link("https://mell.ac/")[Dr. Stephen Mell]
-#let DT = link("https://www.cse.ust.hk/~desmond/")[Prof. Desmond Tsoi]
-#let CL = link("https://cse.hkust.edu.hk/~lixin/")[Prof. Cindy Li]
+#let LP = link("https://cse.hkust.edu.hk/~parreaux/author/lionel-parreaux/")[Prof.~Lionel Parreaux]
+#let OB = link("https://obastani.github.io/")[Prof.~Osbert Bastani]
+#let SM = link("https://mell.ac/")[Dr.~Stephen Mell]
+#let DT = link("https://www.cse.ust.hk/~desmond/")[Prof.~Desmond Tsoi]
+#let HX = link("https://huiruxiao.github.io/")[Dr.~Huiru Xiao]
+#let BM = link("https://cse.hkust.edu.hk/faculty/mak/")[Prof.~Brian Mak]
+#let HL = link("https://cehklo.people.ust.hk/")[Prof.~Hong K. Lo]
+#let KN = link("https://scholar.google.com/citations?user=1obAYEUAAAAJ")[Dr.~Ka Fai Ng]
+#let AL = link("https://www.eduhk.hk/en/experts/professor-lin-mei-yi-angel")[Prof.~Mei Yi Angel Lin]
+#let MLS = link("https://github.com/hkust-taco/mlscript")[MLscript]
 
 #set page(
   paper: "a4",
@@ -14,35 +19,23 @@
     let current = counter(page).get().first()
     let total = counter(page).final().first()
     set text(size: 8.5pt, fill: luma(100))
-    if current > 1 [Harry Y. H. Li]
     h(1fr)
-    [Page #current of #total]
+    [#current/#total]
   },
 )
 #show: resume
 #set document(title: "Harry Y. H. Li - Curriculum Vitae")
 
-#let award(title, issuer, years) = grid(
-  columns: (1fr, auto),
-  column-gutter: gaps.block,
-  [#title #text(weight: "regular")[·~#issuer]],
-  text(weight: "regular", style: "italic", years),
-)
-
-#show table: set block(spacing: gaps.paragraph)
-#let coursework = table.with(
-  columns: (auto, 1fr, auto, auto),
-  align: (left, left, right, right),
-  stroke: none,
-  inset: 0pt,
-  column-gutter: gaps.block,
-  row-gutter: gaps.paragraph,
-)
-#let course-row(code, title, term, grade, top: false) = (
-  strong(code),
-  title,
-  emph(term),
-  text(weight: "bold", fill: if top { color.navy } else { black }, grade),
+#let awards-list(..items) = stack(dir: ttb, spacing: gaps.block, ..items.pos())
+#let award-entry(title, issuer, years, desc) = stack(
+  dir: ttb,
+  spacing: gaps.line,
+  grid(
+    columns: (1fr, auto),
+    column-gutter: gaps.block,
+    [*#title* | #issuer], emph(years),
+  ),
+  desc,
 )
 
 #header[Harry Y. H. Li](
@@ -75,128 +68,128 @@
 
 #show: body
 
+= Profile
+
+I am a graduating Computer Science undergraduate at HKUST and an incoming Software Engineering Intern at Jane Street. I work across programming languages and software engineering, designing compositional abstractions that make software easier to reason about and maintain. I also devote much of my time  to teaching programming, developing educational resources, and building practical systems that address everyday needs in my community.
+
 = Education
 
 == The Hong Kong University of Science and Technology #loc[Hong Kong SAR]
 #role[Bachelor of Engineering in Computer Science]
-#dt[Sep. 2023 – May 2027 (expected completion)]
+#dt[Sep. 2023 -- Jul. 2027]
 
-- CGA: *4.218/4.300* (*4.300* term GPA every HKUST term since Fall 2024; Dean’s List all 5 eligible regular terms).
-- Class Rank: *2/170* (ranked *1/170* in Spring 2026). *A+* in all Computer Science courses, ranking *1st in 9 of 14* graded CS classes (64%; see Selected Coursework).
-- Honors Thesis (COMP 4981H): *Flow-Based Program Optimization*. Advisor: #LP.
+- CGA: *4.218/4.300* (*4.300/4.300* TGA since 2024--25 Fall). Class Rank: *1/170* (as of 2025--26 Spring). \
+- Coursework (*A+* in all Computer Science courses):  Compilers, Programming Languages, Software Engineering (Honors), Computer Organization, Operating Systems, Discrete Math, Algorithms, Theory of Computation.
 
 == University of Pennsylvania #loc[Philadelphia, PA, USA]
 #role[Exchange Program, School of Engineering and Applied Science]
-#dt[Jan. 2026 – May 2026]
+#dt[Jan. 2026 -- May 2026]
 
-- Nominated by HKUST School of Engineering for outbound exchange; GPA: *4.00/4.00* across 6 Computer and Information Science courses, including graduate-level CIS 5450 and CIS 4480/5480 (*A+* in CIS 3990).
+- Nominated by HKUST's School of Engineering for outbound exchange. GPA: *4.00/4.00*.
+- Coursework: Big Data Analytics (Graduate), Operating Systems, Hard Problems in Practice, Rust, Haskell.
+
+== University of Oregon #loc[Eugene, OR, USA]
+#role[Participant, #link("https://www.cs.uoregon.edu/research/summerschool/summer26/")[Oregon Programming Languages Summer School 2026] (Types, Proofs, and Program Logics)]
+#dt[Summer 2026]
 
 = Publications & Preprints
 
-#manuscript[
-  *When Everything Flows Together: A Unified Polyvariant Analysis Framework \
-  for Optimizing Impure Higher-Order Programs*
+#manuscript()[
+  *When Everything Flows Together: A Unified Polyvariant Analysis Framework \ for Optimizing Impure Higher-Order Programs*
 
   Yijia Chen, *Harry Y. H. Li*, and Lionel Parreaux
 
-  _Submitted to ECOOP 2027 (under review) · Work conducted at HKUST_
+  _Submitted to ECOOP 2027 (under peer review)_
 ]
 
-#manuscript[
-  *PopPy: Opportunistically Exploiting Parallelism in Python Agentic Workflows*
+#manuscript()[
+  *Ocelot: Opportunistically Exploiting Parallelism in Python Agentic Workflows*
 
   Stephen Mell, David Mell, *Harry Y. H. Li*, Zhihao Jia, Konstantinos Kallas, Steve Zdancewic, and Osbert Bastani
 
-  _arXiv preprint (#link("https://arxiv.org/abs/2605.18697")[arxiv.org/abs/2605.18697]) and submitted to ASPLOS 2027 (under review)_
+  _Submitted to OSDI 2027 (under peer review); earlier version as PopPy, #link("https://arxiv.org/abs/2605.18697")[arXiv:2605.18697]._
 ]
-
-= Honors & Awards
-
-== #award("IET Prize 2025", "IET Hong Kong", "2025–26")
-
-Academic excellence, leadership, and service (*sole recipient university-wide at HKUST*).
-
-== #award("Best Undergraduate Teaching Assistant Award", "Dept. of CSE, HKUST", "2024–25")
-
-Recognized for exceptional teaching, dedication, and impact on student learning (*1 of 2 main awardees*).
-
-== #award("Mr & Mrs Poon Kuen Seng Memorial Scholarships", "Dept. of CSE, HKUST", "2024–25, 2025–26, 2026–27")
-
-Merit scholarship for top academic achievement in CSE (*2 new recipients per cohort*; renewed 3 consecutive years).
-
-== #award("HKUST Alumni Endowment Fund High Flyers Program Scholarship", "HKUST", "2023–24")
-
-Recognizing high-achieving undergraduates in Computer Science and AI (*4 recipients university-wide*).
-
-== #award("AEON Credit Service (Asia) Scholarships", "HKUST", "2024–25, 2025–26")
-
-Merit scholarship for outstanding academic performance (*15 in 2024–25; 20 in 2025–26 university-wide*).
-
-== #award("Fung Scholarships", "Victor and William Fung Foundation", "2025–26")
-
-Competitive scholarship supporting overseas exchange at UPenn and global leadership (*33 recipients university-wide*).
-
-== #award("University’s Scholarship Scheme for Continuing Undergraduate Students", "HKUST", "2024–25, 2025–26, 2026–27")
-
-Top-tier institutional merit scholarship awarded to the *top 2%* of continuing undergraduates university-wide.
-
-== #award("Talent Development Scholarship", "HKSAR Government Scholarship Fund", "2025–26")
-
-Government scholarship recognizing demonstrated talent and achievement beyond academics.
-
-== #award("Reaching Out Award", "HKSAR Government Scholarship Fund", "2025–26")
-
-Government award supporting meritorious outreaching and international learning experiences.
-
-== #award("Best Undergraduate Teaching Assistant Award — Honorable Mention", "Dept. of CSE, HKUST", "2023–24")
-
-Departmental recognition for strong undergraduate teaching support in introductory programming courses.
-
-== #award("University Admissions Scholarship", "HKUST", "2023–24")
-
-Merit entrance scholarship awarded to top incoming undergraduates.
-
-== #award("Dean’s List", "School of Engineering, HKUST", "2023–26")
-
-Awarded in all 5 eligible regular HKUST terms (2023–24 Fall & Spring, 2024–25 Fall & Spring, 2025–26 Fall).
 
 = Research Experience
 
 == The Hong Kong University of Science and Technology #loc[Hong Kong SAR]
-#role[Undergraduate Thesis Researcher (COMP 4981H), Flow-Based Program Optimization]
-#dt[2026 – 2027 (Ongoing)]
+#role[Undergraduate Thesis, Flow-Based Program Optimization]
+#dt[2026--27 (ongoing)]
 
 Advisor: #LP
 
-- Investigating how reusable flow analysis—grouping related producers and consumers (such as functions and their call sites) into flow webs—can enable behavior-preserving compiler optimizations in MLscript, TACO Lab’s experimental programming language.
-- Built and integrated an interprocedural *effect-analysis prototype* into MLscript’s eta-expansion optimization, propagating side effects across recursive and imported calls to avoid transformations that move observable effects or state mutations; contributed to the *ECOOP 2027* submission.
-- Exploring further flow-based optimization directions, including caching reusable analysis results in symbols, extending flow webs to constructors and destructors, and generalizing dead-code transformations.
+- Co-designed a unified polyvariant dataflow analysis framework in #MLS compiling functional programs into compact, fast JavaScript, and led the analysis pipeline and polymorphic constraint-solver implementation.
+- Built interprocedural effect analysis for semantics-preserving eta expansion; across 36 SML and Haskell nofib programs compiled to JavaScript, the framework achieves up to *1.85×* speedup and reduces minified, gzipped code size on *31/36* benchmarks by up to *32%* over an already-optimized, deforested baseline.
 
 == University of Pennsylvania #loc[Philadelphia, PA, USA]
-#role[Research Collaborator & Summer Research Intern, Program Analysis and Compilation]
-#dt[Jan. 2026 – Present]
+#role[Undergraduate Researcher & Summer Research Intern, Program Analysis and Compilation]
+#dt[Jan. 2026 -- Present]
 
-Advisors: #OB and #SM
+Advisors: #SM and #OB
 
-- Extended PopPy, a compiler for automatically parallelizing Python agentic workflows, with *control transfer statements* (early _return_, _break_, and _continue_) and a general _for/while_ loop construct in its intermediate language Bezoar; formalized the extension’s syntax, semantics, and lowering to core Bezoar.
-- Contributed to control-flow transformations, iterator sequencing, memory scheduling, and adaptation of agent-workflow evaluation benchmarks for the *ASPLOS 2027* manuscript.
-- Designing a *unified effect system* to broaden PopPy’s support for side effects such as object mutation and I/O, connecting directly with my HKUST honors thesis on flow-based program optimization.
+- Extended #link("https://arxiv.org/abs/2605.18697")[Ocelot] (formerly PopPy), a compiler parallelizing sequential Python AI-agent workflows, with control transfer (_return_, _break_, _continue_) and general loops, formalizing semantics and IR lowering alongside CPS-based continuation-pushing and tail-merging optimizations.
+- Adapted *12* of *17* human-written applications in Ocelot's 177-program suite, where parallelizing tool and model calls achieves a *4.3×* geometric-mean speedup across all 17 applications (up to *9.4×*) over sequential Python.
+- Currently prototyping alias and effect tracking over mutable heap state to handle object mutations and side effects, broadening the compiler toward general imperative Python programs.
 
 == The Hong Kong University of Science and Technology #loc[Hong Kong SAR]
-#role[Undergraduate Researcher (UROP), Programming Language Design and Implementation]
-#dt[Sep. 2024 – Dec. 2025]
+#role[Undergraduate Researcher, Programming Language Design and Implementation]
+#dt[2024--25 Fall -- 2025--26 Fall]
 
 Advisor: #LP
 
-- Completed four UROP terms (including UROP 3200 with mini-conference experience), investigating how to support ad hoc polymorphism in MLscript while keeping compilation independent of full type inference.
-- Developed a post-elaboration *resolution pass* (resolving forward references, chained member accesses, and overloaded definitions) and a minimal *module-system* approach for operator overloading, type classes, contextual parameters, multiple parameter lists, and eta expansion; investigated a type-theoretic formalization of the module system.
-- Explored control-flow analysis to lift the module system’s restrictions and found simple *0-CFA* sufficient for MLscript’s ad hoc-polymorphism use cases, establishing the foundation for my honors thesis.
+- Designed and built a module system and contextual-resolution pipeline in #MLS supporting operator overloading, type classes, contextual parameters, multiple parameter lists, and eta expansion across compilation.
+- Investigated control-flow analysis to lift module-system restrictions, showing lightweight 0-CFA resolves ad hoc polymorphism without full type inference and motivating flow-based program optimization.
 
-== University of Oregon #loc[Eugene, OR, USA]
-#role[Participant, #link("https://www.cs.uoregon.edu/research/summerschool/summer26/")[Oregon Programming Languages Summer School (OPLSS 2026)]]
-#dt[Summer 2026]
+= Campus Engineering Leadership & Impact
 
-- Attended the intensive two-week international summer school on programming language theory (_Types, Proofs, and Program Logics_).
+== USThing Team, Student Society #loc[Hong Kong SAR]
+#role[Executive Committee, Head of Backend & App Team Leader | #link("https://usthing.xyz")[usthing.xyz]]
+#dt[2023--24 Fall -- Present]
+
+- *Led the revival of USThing*, HKUST's previously unmaintained campus app, with a full rewrite in Summer 2024. In Fall 2026, it reached *20,566 distinct users* over 90 days and peaked at *10,580 daily users*.
+- Architected containerized microservices, CI/CD pipelines, and React Native/Expo clients with OpenAPI contracts, using request deduplication and rate-controlled caching to coalesce bursty traffic (*2,244 peak requests/min*) and shield rate-limited upstream university APIs on a 2-core, 4 GB host.
+- Currently coordinate engineering across the Backend and App teams within a 34-member technical team.
+
+== UST Rankings #loc[Hong Kong SAR]
+#role[Creator & Lead Engineer | #link("https://ust-rankings.com")[ust-rankings.com]]
+#dt[Jan. 2024 -- Present]
+
+- Created and actively maintain an independent student academic-planning platform covering *4,123 courses* across historical course evaluations, schedules, and community feedback, executing SQL queries entirely in-browser to absorb add/drop traffic spikes without dedicated query servers.
+- Designed cross-source entity resolution and a longitudinal statistical adjustment pipeline combining within-term standardization, confidence weighting, exponential time decay, and empirical-Bayes shrinkage to stabilize small-sample ratings across terms.
+
+== CSE Request System (CRS) #loc[Hong Kong SAR]
+#role[Independent Work Project Developer | #link("https://crs.cse.ust.hk")[crs.cse.ust.hk]]
+#dt[2025--26 -- 2026--27 Fall]
+
+Advisor: #DT
+
+- Co-developed CSE's centralized workflow platform for section swaps, absence reporting, deadline extensions, and exam accommodations across *4 core courses* (*1,990* distinct enrolled students; *379* requests handled).
+- Led post-launch project continuity by onboarding *4 successor student developers*, coordinating feature roadmaps, and overseeing production releases.
+
+= Teaching & Educational Innovation
+
+== Department of Computer Science and Engineering, HKUST #loc[Hong Kong SAR]
+#role[Main / Undergraduate Teaching Assistant]
+#dt[2023--24 Spring -- Present]
+
+- Serve as *Main TA* for COMP 1023 (_Introduction to Python Programming_, 2025--26 Fall & 2026--27 Fall; supervised by #DT), teaching *113- and 124-student* sections and authoring assignments, guides, and lecture notes.
+- Served *10 course-term appointments* (including concurrent and winter/summer terms) across COMP 1023 and COMP 2011 / 2012 (C++, OOP & Data Structures; supervised by #BM); recognized in every completed year of service with the *Best UGTA Award (2024--25)* and *Honorable Mentions (2023--24, 2025--26)*.
+
+== Intelligent Feedback and Style Coach for Programmers #loc[Hong Kong SAR]
+#role[Independent Work Project Developer | #link("https://fsc.flandia.dev")[fsc.flandia.dev]]
+#dt[2026--27 Fall]
+
+Advisor: #DT
+
+- Developed a publicly accessible VS Code extension and browser-based Python coaching IDE delivering line-anchored correctness, clarity, and efficiency feedback with student-controlled edit previews, evaluated on a *450-case* COMP 1023 benchmark for upcoming deployment to introductory CS learners.
+
+== AI Agents as Dynamic, Adaptive Language Assessors #loc[Hong Kong SAR]
+#role[Independent Work Project Developer]
+#dt[2024--25 Spring & 2025--26 Fall]
+
+Co-Advisors: #DT and #HX (HKUST), and #AL (EdUHK)
+
+- Co-developed a cross-institutional multimodal English-learning app with The Education University of Hong Kong enabling Cantonese- and Mandarin-speaking learners to practice spoken dialogue with adaptive assessment and translation, delivering a live faculty demo and a deployed reference system for the successor capstone team.
 
 = Industry & Applied Engineering Experience
 
@@ -204,135 +197,121 @@ Advisor: #LP
 #role[Incoming Software Engineering Intern]
 #dt[Summer 2027]
 
-- Selected to join Jane Street’s Hong Kong office as a Software Engineering Intern in Summer 2027.
-
 == GREAT Smart Cities Institute, HKUST #loc[Hong Kong SAR]
 #role[Student Intern]
-#dt[Summer 2024 – Fall 2025]
+#dt[2023--24 Summer -- 2025--26 Fall]
 
-- Built computer-vision tooling to automate urban traffic-data processing and analysis for HKUST’s interdisciplinary Smart Cities institute.
-- Integrated processed traffic outputs with GIS software for spatial visualization and traffic-pattern analysis, improving the research team’s data workflows.
+Supervisor: #KN | Director: #HL
 
-= Campus Leadership & Community Impact
+- Built an automated OpenCV and GIS pipeline matching traffic-map observations against Hong Kong's reference road network (*35,200* road centerlines and *26,313* intersections).
+- Estimated confidence-filtered directional vehicle queue lengths at signalized junctions and exported georeferenced QGIS layers and route tables for institute traffic research.
 
-== USThing Team, Student Society #loc[Hong Kong SAR]
-#role[Executive Committee, Core Member, Head of Backend & App Team Leader · #link("https://usthing.xyz")[usthing.xyz]]
-#dt[Fall 2023 – Present]
+= Selected Honors & Awards
 
-- Led the revival of HKUST’s dormant flagship student-run campus app through an intensive Summer 2024 rebuild, restoring essential daily campus services for the university community.
-- Lead engineering teams across a *26-member* student society, mentoring fellow developers and sustaining reliable operations through peak campus periods such as course enrollment.
-- Served *17,000+ active users* over 90 days, with peak daily usage exceeding *9,000+ users*, making USThing a cornerstone of everyday campus life at HKUST.
+#awards-list(
+  award-entry(
+    [IET Prize 2025],
+    [IET Hong Kong],
+    [2025--26],
+    [Awarded for outstanding academic excellence, leadership, and service (*sole recipient university-wide at HKUST*).],
+  ),
+  award-entry(
+    [Mr & Mrs Poon Kuen Seng Memorial Scholarships],
+    [CSE, HKUST],
+    [2024--25, 2025--26, 2026--27],
+    [Departmental merit scholarship for top academic standing (*2 new recipients per cohort; renewable annually*).],
+  ),
+  award-entry(
+    [Best Undergraduate Teaching Assistant Award],
+    [CSE, HKUST],
+    [2024--25],
+    [Departmental teaching honor recognizing dedication and impact on undergraduate learning (*1 of 2 main awardees*).],
+  ),
+  award-entry(
+    [Best Undergraduate Teaching Assistant Award -- Honorable Mention],
+    [CSE, HKUST],
+    [2023--24, 2025--26],
+    [Departmental teaching honor recognizing dedication and impact on undergraduate learning.],
+  ),
+  award-entry(
+    [University's Scholarship Scheme for Continuing Undergraduate Students],
+    [HKUST],
+    [2024--25, 2025--26, 2026--27],
+    [Institutional merit scholarship awarded to the *top 2%* of continuing undergraduates university-wide.],
+  ),
+  award-entry(
+    [Fung Scholarships],
+    [Victor and William Fung Foundation],
+    [2025--26],
+    [Competitive scholarship supporting outbound academic exchange at UPenn and global leadership (33 recipients).],
+  ),
+  award-entry(
+    [HKUST Alumni Endowment Fund High Flyers Program Scholarship],
+    [HKUST],
+    [2023--24],
+    [Merit scholarship recognizing high-achieving undergraduates in Computer Science and AI (4 recipients).],
+  ),
+  award-entry(
+    [AEON Credit Service (Asia) Scholarships],
+    [HKUST],
+    [2024--25, 2025--26],
+    [Merit scholarship recognizing sustained academic excellence (15 in 2024--25; 20 in 2025--26 university-wide).],
+  ),
+  award-entry(
+    [Talent Development Scholarship],
+    [HKSAR Government Scholarship Fund],
+    [2025--26],
+    [Government scholarship recognizing demonstrated innovation, leadership, and achievement beyond academics.],
+  ),
+  award-entry(
+    [Reaching Out Award],
+    [HKSAR Government Scholarship Fund],
+    [2025--26],
+    [Government award supporting meritorious international academic exchange and global learning experiences.],
+  ),
+  award-entry(
+    [University Admissions Scholarship],
+    [HKUST],
+    [2023--24],
+    [Merit entrance scholarship awarded to top incoming undergraduates upon admission to HKUST.],
+  ),
+)
 
-== UST Rankings #loc[Hong Kong SAR]
-#role[Webmaster · #link("https://ust-rankings.com")[ust-rankings.com]]
-#dt[Jan. 2024 – Present]
+= Academic Service & University Governance
 
-- Created and maintain an independent HKUST course and instructor analytics platform uniting community reviews, official Student Feedback Questionnaire results, and course schedules to promote teaching transparency and informed academic planning.
-- Designed a continuously updated data curation and statistical adjustment process to provide fair, balanced course comparisons across terms despite uneven student feedback volume.
-- Recorded approximately *20,000 active users* during a four-week course-selection period, serving as a widely relied-upon planning resource across HKUST.
-
-= Teaching & Educational Initiatives
-
-== Department of Computer Science and Engineering, HKUST #loc[Hong Kong SAR]
-#role[Undergraduate Teaching Assistant & Main TA]
-#dt[Spring 2024 – Present]
-
-- *Main TA* for COMP 1023 (_Introduction to Python Programming_, Fall 2025 & Fall 2026; coordinator: #DT), independently teaching weekly tutorial sections and preparing assignments, tutorial guides, lecture notes, and self-tests.
-- Served across *9 term appointments* supporting COMP 1023 (Python), COMP 2011 (C++), and COMP 2012 (Object-Oriented Programming and Data Structures; coordinator: #link("https://cse.hkust.edu.hk/faculty/mak/")[Prof. Brian Mak]) across regular, winter, and summer terms.
-- Recognized with the *Best UGTA Award (2024–25)* and *Honorable Mention (2023–24)*.
-
-== CSE Request System (CRS) #loc[HKUST Independent Work Project]
-#role[Lead Developer · #link("https://crs.cse.ust.hk")[crs.cse.ust.hk]]
-#dt[Fall & Winter 2025–26]
-
-Advisor: #DT
-
-- Built a unified administrative platform streamlining class swaps, absence reporting, and assignment deadline extensions for students and instructors across *4 core CSE courses* (COMP 1023, COMP 2011, COMP 2012, COMP 2211), serving *2,000+ active users*.
-- Mentored subsequent student developers to support smooth handover, sustained departmental adoption, and ongoing development.
-
-== Intelligent Feedback and Style Coach for Programmers #loc[HKUST Independent Work Project]
-#role[Developer · #link("https://fsc.flandia.dev")[fsc.flandia.dev]]
-#dt[Fall 2026–27]
-
-Advisor: #DT
-
-- Created an interactive editor and web coaching tool providing novice Python learners with code-local feedback on correctness, clarity, and efficiency alongside clear explanations and student-controlled edit previews.
-- Evaluated feedback quality on a *450-case* course-derived and multi-issue benchmark with paired controls.
-
-== AI Agents as Dynamic, Adaptive Language Assessors #loc[Cross-University Independent Work Project]
-#role[Developer]
-#dt[Spring 2024–25 & Fall 2025–26]
-
-Co-Advisors: #DT (HKUST) and Prof. Mei Yi Angel Lin (The Education University of Hong Kong)
-
-- Developed a cross-university multimodal AI learning application enabling Mandarin- and Cantonese-speaking learners to practice conversational English with adaptive skill assessment and contextual translation assistance.
-
-= University Governance & Academic Service
-
-== Hall Affairs and Operations Committee (HAOC), HKUST #loc[Hong Kong SAR]
-#role[Student Representative]
-#dt[2026–27 Residential Year]
-
-- Nominated by #CL to serve on HKUST’s #link("https://shrl.hkust.edu.hk/about/governance/hall-affairs-and-operations-committee")[Hall Affairs and Operations Committee], contributing a student perspective on university-level hall-residence appeal reviews and the interpretation of hall policies.
-
-== AI Literacy Initiative Workshops, Hall X, HKUST #loc[Hong Kong SAR]
-#role[Co-Developer (In Preparation)]
-#dt[2026–27]
-
-- Collaborating with #CL and fellow students to build AI literacy among Hall X residents, including non-technical first-year students, through two beginner-friendly 90-minute hands-on workshops:
-- _Introduction to AI and Agents: A Practical Starter Kit_ — structured practice in specifying tasks, supplying context, and verifying outputs with reusable prompting templates and checklists.
-- _Everyday Agentic Workflows: From Chatting to Getting Things Done_ — guided multi-step student workflows covering information gathering, document preparation, privacy protection, and review of consequential actions without requiring programming background.
-
-== ICFP 2026 (International Conference on Functional Programming) #loc[ACM SIGPLAN]
+== ICFP 2026 #loc[ACM SIGPLAN]
 #role[Artifact Evaluation Committee Member]
 #dt[2026]
 
-- Served on the #link("https://icfp26.sigplan.org/committee/icfp-2026-artifact-evaluation-organization-committee")[ICFP 2026 Artifact Evaluation Committee] (co-chaired by Son Ho and #LP), evaluating research artifacts submitted to a premier international programming languages conference.
+- Evaluated research artifacts submitted to the ACM SIGPLAN International Conference on Functional Programming on the #link("https://icfp26.sigplan.org/committee/icfp-2026-artifact-evaluation-organization-committee")[ICFP 2026 Artifact Evaluation Committee] for reproducibility and software quality.
 
-== APLAS / ATVA 2026 #loc[Hosted at HKUST]
+== Hall Affairs and Operations Committee (HAOC), HKUST #loc[Hong Kong SAR]
+#role[Student Representative]
+#dt[2026--27 (ongoing)]
+
+- Serve on HKUST's university-level #link("https://shrl.hkust.edu.hk/about/governance/hall-affairs-and-operations-committee")[Hall Affairs and Operations Committee], contributing a student perspective on hall-residence appeal reviews and residential policy interpretation.
+
+== AI Literacy Initiative Workshops, Hall X, HKUST #loc[Hong Kong SAR]
+#role[Workshop Speaker & Developer]
+#dt[2026--27 (ongoing)]
+
+- Develop two hands-on AI literacy workshops for residents: _Introduction to AI and Agents_ (task specification and output verification) and _Everyday Agentic Workflows_ (privacy protection and action review).
+
+== Campus Catering Hygiene Initiative, HKUST #loc[Hong Kong SAR]
+#role[Student Representative]
+#dt[2026--27 Fall]
+
+- Initiated a meeting with the Campus Services Office and Council representatives to raise unresolved campus dining hygiene concerns and call for greater transparency and accountability.
+- Conducted a university-wide survey (41 respondents and 19 incident reports with photographs) and submitted a formal report that prompted operator investigations and corrective follow-up.
+
+== APLAS & ATVA 2026 #loc[Hong Kong SAR]
 #role[Student Volunteer]
-#dt[Dec. 1–4, 2026]
+#dt[Dec. 1--4, 2026]
 
-- Serving as a student volunteer supporting #link("https://conf.researchr.org/home/aplas-atva-2026")[APLAS / ATVA 2026], two international programming languages and formal verification conferences hosted on campus at HKUST.
+- Supported sessions for #link("https://conf.researchr.org/home/aplas-atva-2026")[APLAS & ATVA 2026], programming languages and verification symposia at HKUST.
 
-== Student-Staff Liaison Committee (SSLC), Dept. of CSE, HKUST #loc[Hong Kong SAR]
+== Student-Staff Liaison Committee (SSLC), CSE, HKUST #loc[Hong Kong SAR]
 #role[Undergraduate Student Representative]
 #dt[May 2025]
 
-- Represented CSE undergraduates at the 32nd SSLC meeting to convey student perspectives on curriculum and teaching support to departmental faculty.
-
-= Selected Coursework
-
-== The Hong Kong University of Science and Technology
-#role[A+ in all 14 graded CS classes · *1st in 9 of 14* (64%)]
-
-#coursework(
-  ..course-row("COMP 4431", "Multimedia Computing", "2024–25 Spring", "A+ · 1st", top: true),
-  ..course-row("COMP 4121", "Modern Compiler Construction", "2024–25 Spring", "A+ · 1st", top: true),
-  ..course-row("COMP 4021", "Internet Computing", "2025–26 Fall", "A+ · 1st", top: true),
-  ..course-row("COMP 3721", "Theory of Computation", "2025–26 Fall", "A+"),
-  ..course-row("COMP 3711", "Design and Analysis of Algorithms", "2024–25 Spring", "A+"),
-  ..course-row("COMP 3511", "Operating Systems", "2024–25 Fall", "A+ · 1st", top: true),
-  ..course-row("COMP 3111H", "Honors Software Engineering", "2025–26 Fall", "A+ · 1st", top: true),
-  ..course-row("COMP 3031", "Principles of Programming Languages", "2024–25 Fall", "A+ · 1st", top: true),
-  ..course-row("COMP 3021", "Java Programming", "2024–25 Fall", "A+"),
-  ..course-row("COMP 2711", "Discrete Mathematical Tools for Computer Science", "2024–25 Fall", "A+"),
-  ..course-row("COMP 2611", "Computer Organization", "2023–24 Spring", "A+ · 1st", top: true),
-  ..course-row("COMP 2211", "Exploring Artificial Intelligence", "2023–24 Fall", "A+ · 1st", top: true),
-  ..course-row("COMP 2012", "Object-Oriented Programming and Data Structures", "2023–24 Spring", "A+"),
-  ..course-row("COMP 2011", "Programming with C++", "2023–24 Fall", "A+ · 1st", top: true),
-)
-
-_Fall 2026–27:_ MATH 2131 Honors Linear & Abstract Algebra I, MATH 2411 Applied Statistics, COMP 4981H Honors Thesis.
-
-== University of Pennsylvania
-#role[Spring 2026 Exchange · GPA 4.00/4.00]
-
-#coursework(
-  ..course-row("CIS 5450", "Big Data Analytics (Graduate)", "2025–26 Spring", "A"),
-  ..course-row("CIS 4480/5480", "Operating Systems Design and Implementation", "2025–26 Spring", "A"),
-  ..course-row("CIS 3990", "Intermediate Computer Systems", "2025–26 Spring", "A+", top: true),
-  ..course-row("CIS 1921", "Solving Hard Problems in Practice", "2025–26 Spring", "A"),
-  ..course-row("CIS 1905", "Rust Programming", "2025–26 Spring", "A"),
-  ..course-row("CIS 1904", "Introduction to Haskell Programming", "2025–26 Spring", "A"),
-)
+- Represented CSE undergraduates at the 32nd SSLC meeting to convey student feedback on curriculum structure and teaching support to departmental faculty.

@@ -2,7 +2,7 @@
 
 #let gaps = (
   line: 2pt,
-  paragraph: 3pt,
+  paragraph: 4pt,
   manuscript: 4pt,
   block: 8pt,
   section: 8pt,
@@ -29,6 +29,7 @@
   let bullet-indent = measure(list([])).width
   block(
     above: gaps.manuscript,
+    below: gaps.manuscript,
     stroke: (left: rule-stroke),
     inset: (left: bullet-indent),
     body,
@@ -57,7 +58,7 @@
 
 #let cv-block(it) = {
   set block(above: 0pt, below: gaps.paragraph)
-  set text(size: 11pt)
+  set text(size: 12pt)
   it
 }
 
@@ -97,9 +98,10 @@
 
     #contacts.pos().join([ | ])
   ]
-  
-  #v(1fr)
-  #v(2pt)
+
+  #context {
+    v(1fr)
+  }
 ]
 
 
@@ -121,7 +123,7 @@
       }
     }
     if node.at("label", default: none) == <cv-date> {
-        let index = if group.at(-1, default: none) == [ ] { -2 } else { -1 }
+      let index = if group.at(-1, default: none) == [ ] { -2 } else { -1 }
       let previous = group.at(index, default: [])
       if previous.at("label", default: none) == <cv-role> {
         group = group.slice(0, index)
